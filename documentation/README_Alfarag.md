@@ -1,0 +1,8 @@
+Alfarag (2026) reimplementation, strict V3 LOSO
+Extract ZIP to E:/alfarag_baseline (keep both Python files together).
+Use existing aser environment (TensorFlow 2.10.1, librosa 0.10.2.post1).
+Run commands in chat; add --audit-only to verify splits before training.
+Default 30 fixed epochs, batch 32, seed 42, RMSprop .001. Fixed epochs deliberately avoid outer-test early stopping and extra nested model fits. Inner V3 folds are reconstructed and audited, not used for training selection. All outer development samples are used in final training. Published early stopping is not reproduced.
+13 static MFCCs follow Figure 13 rather than ambiguous delta description. 16 kHz, preemphasis, 512 FFT, 400 window, 160 hop, 40 mel bands, pad/truncate to 161 frames. Noise 25 dB, white noise proxy for background noise. Approximate eightfold expansion balanced per training class, not fixed 1200 per class; additional combinations of transformations as needed. No test augmentation. Attention uses learned linear score. These are implementation choices, not claimed published settings.
+V3 test IDs, labels, speaker IDs and fold numbers verified; inner audit counts and speaker sets verified. Development IDs reconstructed from same V3 code and metadata; historical V3 training ID manifests unavailable. New partition_manifest.csv records development and test IDs. Resume using same command and inputs. Output in E:/SER_external_baselines/<dataset>/alfarag2026. Completed folds saved individually. Final reports generated after all folds complete.
+Syntax and CLI checked; GPU training not tested here. Do not compare published random/cross-corpus scores as if strict LOSO.

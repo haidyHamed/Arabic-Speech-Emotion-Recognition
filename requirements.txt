@@ -1,0 +1,12 @@
+# Suggested compatible Python 3.10 environment; not a recovered historical lockfile.
+tensorflow==2.10.1
+numpy==1.23.5
+librosa==0.10.2.post1
+pandas==1.5.3
+scipy==1.10.1
+scikit-learn==1.2.2
+numba==0.57.1
+matplotlib==3.7.5
+soundfile==0.12.1
+Pillow==10.4.0
+google-cloud-speech>=2.21,<3
