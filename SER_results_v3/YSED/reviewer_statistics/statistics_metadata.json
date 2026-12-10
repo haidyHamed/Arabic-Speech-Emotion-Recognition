@@ -1,0 +1,11 @@
+{
+  "dataset": "YSED",
+  "n": 1432,
+  "n_speakers": 67,
+  "bootstrap_iterations": 5000,
+  "bootstrap_seed": 42,
+  "bootstrap_method": "resample held-out speakers with replacement; concatenate all utterances for sampled speakers; percentile 95%",
+  "mcnemar": "two-sided exact binomial on discordant predictions",
+  "holm_family": "all late-fusion pairwise comparisons within dataset",
+  "caveat": "speaker cluster CI quantifies uncertainty over speakers; McNemar assumes paired utterance outcomes and does not itself adjust for speaker clustering"
+}

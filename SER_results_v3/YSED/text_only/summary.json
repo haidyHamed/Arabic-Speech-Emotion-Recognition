@@ -1,0 +1,8 @@
+{
+  "dataset": "YSED",
+  "model": "text_only",
+  "n_samples": 1432,
+  "n_speakers": 67,
+  "accuracy": 0.9483240223463687,
+  "protocol": "outer speaker LOSO; speaker-grouped inner validation; transcript-filtered training for text-containing models"
+}

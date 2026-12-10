@@ -1,0 +1,8 @@
+{
+  "dataset": "EYASE",
+  "model": "audio_only",
+  "n_samples": 579,
+  "n_speakers": 6,
+  "accuracy": 0.4853195164075993,
+  "protocol": "outer speaker LOSO; speaker-grouped inner validation; transcript-filtered training for text-containing models"
+}

@@ -1,0 +1,7 @@
+outer_speaker,outer_fold,test_n,training_n,audio_features,tfidf_features,spectrogram_raw_features,spectrogram_after_variance_filter,pca_components,pca_explained_variance_ratio_sum,concatenated_features,pca_fit_on,tfidf_fit_on
+fm01,1,80,495,81,300,12288,12288,300,0.9722105264663696,681,outer training only,outer training only
+fm02,2,80,495,81,300,12288,12288,300,0.9713608622550964,681,outer training only,outer training only
+fm03,3,80,499,81,300,12288,12288,300,0.9719579219818116,681,outer training only,outer training only
+ml01,4,117,459,81,300,12288,12288,300,0.9747412204742432,681,outer training only,outer training only
+ml02,5,110,469,81,300,12288,12288,300,0.973971962928772,681,outer training only,outer training only
+ml03,6,112,463,81,300,12288,12288,300,0.9759948253631592,681,outer training only,outer training only

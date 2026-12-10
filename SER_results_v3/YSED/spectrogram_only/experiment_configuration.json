@@ -1,0 +1,23 @@
+{
+  "signature": "277505534437b320cb5e429442b9d840702ff222c7e9f37c270c4ee03421153d",
+  "arguments": {
+    "dataset": "YSED",
+    "model": "spectrogram_only",
+    "data_root": "E:/YSED",
+    "output_root": "E:/SER_results_v3",
+    "inner_folds": "5",
+    "text_epochs": "15",
+    "spec_epochs": "20",
+    "batch": "32",
+    "seed": "42",
+    "restart": "False"
+  },
+  "python": "3.10.22 | packaged by Anaconda, Inc. | (main, Oct 29 2026, 20:28:38) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "numpy": "1.23.5",
+  "pandas": "2.0.3",
+  "speaker_column": "participant_id",
+  "n_rows": 1432,
+  "transcript_normalization": "NFKC+casefold+punctuation-to-space+whitespace collapse",
+  "fingerprint_scope": "CLI settings, required CSV bytes, model source, and referenced spectrogram image bytes"
+}

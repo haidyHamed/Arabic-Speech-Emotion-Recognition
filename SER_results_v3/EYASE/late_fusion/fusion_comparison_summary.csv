@@ -1,0 +1,9 @@
+variant,n,correct,accuracy
+audio_only_shared,579,280,0.4835924006908463
+audio_spectrogram_equal,579,300,0.5181347150259067
+audio_text_equal,579,219,0.37823834196891193
+equal_three_stream,579,278,0.48013816925734026
+optimized_three_stream,579,292,0.5043177892918825
+spectrogram_only_shared,579,276,0.47668393782383417
+text_only_shared,579,187,0.3229706390328152
+text_spectrogram_equal,579,242,0.41796200345423146

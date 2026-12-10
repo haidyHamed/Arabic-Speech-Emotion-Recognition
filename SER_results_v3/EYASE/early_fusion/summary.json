@@ -1,0 +1,8 @@
+{
+  "dataset": "EYASE",
+  "model": "early_fusion",
+  "n_samples": 579,
+  "n_speakers": 6,
+  "accuracy": 0.4905008635578584,
+  "protocol": "outer speaker LOSO; speaker-grouped inner validation; transcript-filtered training for text-containing models"
+}

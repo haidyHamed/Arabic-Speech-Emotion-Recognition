@@ -1,0 +1,8 @@
+{
+  "dataset": "YSED",
+  "model": "late_fusion",
+  "n_samples": 1432,
+  "n_speakers": 67,
+  "accuracy": 0.9741620111731844,
+  "protocol": "outer speaker LOSO; speaker-grouped inner validation; transcript-filtered training for text-containing models"
+}
