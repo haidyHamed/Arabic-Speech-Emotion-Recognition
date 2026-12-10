@@ -1,6 +1,6 @@
 # Arabic Speech Emotion Recognition — LOSO experiments
 
-Source code for the within-corpus speaker-independent evaluation of acoustic, textual and spectrogram representations, early fusion, decision-level fusion and two adapted external baselines. This repository covers the LOSO experiments only; preliminary non-LOSO experiments, datasets, predictions, trained models and credentials are not distributed. No cross-corpus transfer experiment is implemented.
+Source code and experimental results for the within-corpus speaker-independent evaluation of acoustic, textual, and spectrogram representations, early fusion, decision-level fusion, and two adapted external baselines. The final V3 experimental outputs for the proposed framework are provided in the SER_results_v3/ directory. Preliminary non-LOSO experiments, original datasets, trained models, and credentials are not distributed. No cross-corpus transfer experiment is implemented.
 
 ## Environment
 
