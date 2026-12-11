@@ -1,0 +1,11 @@
+              precision    recall  f1-score   support
+
+         hap       0.76      0.74      0.75       294
+         ang       0.85      0.86      0.85       286
+         neu       0.72      0.78      0.75       305
+         sad       0.79      0.70      0.74       303
+        fear       0.72      0.75      0.73       244
+
+    accuracy                           0.77      1432
+   macro avg       0.77      0.77      0.77      1432
+weighted avg       0.77      0.77      0.77      1432
