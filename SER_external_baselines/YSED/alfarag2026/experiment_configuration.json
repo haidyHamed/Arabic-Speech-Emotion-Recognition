@@ -1,0 +1,12 @@
+{
+  "training_policy": "fixed epochs; no early stopping",
+  "mfcc": "13 static; 16kHz; FFT512; window400; hop160; 40 mel; preemphasis; right pad/truncate",
+  "augmentation": "balanced target ceil(8x training size/classes) by default; pitch +/-2, stretch .95/1.05, pink/white noise 25dB",
+  "optimizer": "RMSprop 0.001",
+  "dataset": "YSED",
+  "epochs": 30,
+  "batch": 32,
+  "augment": 7,
+  "seed": 42,
+  "signature": "fc41975cd103182589b2109757dfd727259445b9462123b1c980664fefbe8421"
+}

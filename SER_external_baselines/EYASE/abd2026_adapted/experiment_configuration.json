@@ -1,0 +1,8 @@
+{
+  "dataset": "EYASE",
+  "epochs": 9,
+  "batch": 8,
+  "augment": 9,
+  "seed": 42,
+  "signature": "3b95ffb6bd15b8457fb6236308ccbb1ebedfdae007344ce676532dce7ae2f029"
+}

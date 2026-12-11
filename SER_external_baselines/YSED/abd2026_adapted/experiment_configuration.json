@@ -1,0 +1,8 @@
+{
+  "dataset": "YSED",
+  "epochs": 9,
+  "batch": 8,
+  "augment": 9,
+  "seed": 42,
+  "signature": "354f53495f8f0ac11be41c5d352b88b17a02a787ddbb8eaa8023e8e7e5d33deb"
+}
