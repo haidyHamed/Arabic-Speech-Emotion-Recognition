@@ -1,0 +1,2 @@
+utterance_id,participant_id,outer_fold,true_label,predicted_label,true_emotion,predicted_emotion,correct,prob_0,prob_1,prob_2,prob_3,prob_4
+h3-01-01-01-70,70,65,0,0,hap,hap,1,0.99999905,1.0107411e-06,8.171184e-11,3.4441584e-12,1.6845713e-13

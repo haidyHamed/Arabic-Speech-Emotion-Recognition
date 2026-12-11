@@ -1,0 +1,7 @@
+outer_fold,outer_speaker,train_n,test_n,outer_removed_repeated_transcripts,speaker_overlap,transcript_overlap,augmented_train_n
+1,fm01,495,80,4,0,0,3960
+2,fm02,495,80,4,0,0,3960
+3,fm03,499,80,0,0,0,3992
+4,ml01,459,117,3,0,0,3672
+5,ml02,469,110,0,0,0,3752
+6,ml03,463,112,4,0,0,3704
