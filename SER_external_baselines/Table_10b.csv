@@ -1,5 +1,0 @@
-Dataset,Comparison,A only correct (b),B only correct (c),Exact McNemar p-value,Holm-adjusted p-value,Delta Accuracy (pp),95% CI (pp),Significant (alpha=0.05)
-EYASE,Proposed vs Abd,132,71,<0.001,<0.001,+10.54,"[6.32, 14.24]",Yes
-EYASE,Proposed vs Alfarag,108,85,0.113051,0.113051,+3.97,"[-0.62, 8.42]",No
-YSED,Proposed vs Abd,320,23,<0.001,<0.001,+20.74,"[16.52, 25.30]",Yes
-YSED,Proposed vs Alfarag,382,19,<0.001,<0.001,+25.35,"[21.04, 29.96]",Yes
