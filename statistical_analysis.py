@@ -46,6 +46,48 @@ def read_predictions(path, speaker):
     return d[['utterance_id',speaker,'true_label','predicted_label']].copy()
 
 
+def manuscript_tables(dataset, frames, variants, y, groups, report, n_boot, seed):
+    """Separate Holm family: all ten comparisons of the five principal models."""
+    names = ['late_fusion', 'audio_only', 'spectrogram_only', 'early_fusion', 'text_only']
+    if not all(name in frames for name in names):
+        print('Skipping manuscript table: all five principal models are required.')
+        return
+    pairs = [(0,1),(0,4),(0,2),(0,3),(1,4),(1,2),(1,3),(2,4),(2,3),(3,4)]
+    labels = ['Late', 'Audio', 'Spectrogram', 'Early', 'Text']
+    rows = []
+    for i,j in pairs:
+        a,b = variants[names[i]] == y, variants[names[j]] == y
+        bc,cc,p = exact_mcnemar(a,b)
+        ci = cluster_bootstrap(a,b,groups,n_boot,seed)
+        rows.append(dict(comparison=f'{labels[i]} vs. {labels[j]}', n=len(y),
+                         a_only_correct=bc,b_only_correct=cc,mcnemar_exact_p=p,
+                         difference_pp=100*(bc-cc)/len(y),
+                         ci_low_pp=100*ci[0,2],ci_high_pp=100*ci[1,2]))
+    df = pd.DataFrame(rows)
+    df['holm_adjusted_p'] = holm_adjust(df.mcnemar_exact_p)
+    df['significant'] = df.holm_adjusted_p < 0.05
+    stem = 'Table_8_EYASE' if dataset == 'EYASE' else 'Table_9_YSED'
+    df.to_csv(report/f'{stem}_full_precision.csv',index=False)
+    def fmt(p): return '<0.001' if p < .001 else f'{p:.6f}'
+    display = pd.DataFrame({
+        'Comparison':df.comparison, 'A only correct (b)':df.a_only_correct,
+        'B only correct (c)':df.b_only_correct,
+        'Exact McNemar p-value':df.mcnemar_exact_p.map(fmt),
+        'Holm-adjusted p-value':df.holm_adjusted_p.map(fmt),
+        'Delta Accuracy (pp)':df.difference_pp.map(lambda x:f'{x:+.2f}'),
+        '95% CI (pp)':[f'[{lo:.2f}, {hi:.2f}]' for lo,hi in zip(df.ci_low_pp,df.ci_high_pp)],
+        'Significant (alpha=0.05)':df.significant.map({True:'Yes',False:'No'})})
+    display.to_csv(report/f'{stem}.csv',index=False)
+    (report/f'{stem}_metadata.json').write_text(json.dumps(dict(
+        dataset=dataset,n=len(y),n_speakers=len(np.unique(groups)),
+        bootstrap_iterations=n_boot,bootstrap_seed=seed,
+        bootstrap_rng='numpy.random.default_rng',numpy_version=np.__version__,
+        holm_family='All ten principal-model pairwise comparisons within dataset',
+        alpha=0.05,ci_method='Paired speaker-cluster percentile bootstrap',
+        caveat='Exact McNemar does not adjust for speaker clustering'),indent=2),encoding='utf8')
+    print(display.to_string(index=False))
+
+
 def analyse(dataset, output_root, n_boot=5000, seed=42, require_all=True):
     base=Path(output_root)/dataset; speaker='speaker' if dataset=='EYASE' else 'participant_id'
     names=['late_fusion','audio_only','text_only','spectrogram_only','early_fusion']
@@ -79,6 +121,7 @@ def analyse(dataset, output_root, n_boot=5000, seed=42, require_all=True):
             raise ValueError('Optimized fusion predictions do not match late_fusion')
     y=main.true_label.to_numpy(); groups=main[speaker].to_numpy()
     report=base/'reviewer_statistics'; report.mkdir(parents=True,exist_ok=True)
+    manuscript_tables(dataset, frames, variants, y, groups, report, n_boot, seed)
     scores=[]
     for name,pred in variants.items():
         correct=(pred==y).astype(float)
@@ -102,6 +145,8 @@ def analyse(dataset, output_root, n_boot=5000, seed=42, require_all=True):
 
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('--dataset',choices=['EYASE','YSED'],required=True); p.add_argument('--output-root',required=True); p.add_argument('--bootstrap',type=int,default=5000); p.add_argument('--seed',type=int,default=42); p.add_argument('--allow-partial-models',action='store_true'); a=p.parse_args()
-    print('Saved statistical evidence:',analyse(a.dataset,a.output_root,a.bootstrap,a.seed,not a.allow_partial_models))
+    p=argparse.ArgumentParser(); p.add_argument('--dataset',choices=['EYASE','YSED','both'],required=True); p.add_argument('--output-root',required=True); p.add_argument('--bootstrap',type=int,default=5000); p.add_argument('--seed',type=int,default=42); p.add_argument('--allow-partial-models',action='store_true'); a=p.parse_args()
+    if a.bootstrap < 1: p.error('--bootstrap must be positive')
+    for dataset in (['EYASE','YSED'] if a.dataset=='both' else [a.dataset]):
+        print('Saved statistical evidence:',analyse(dataset,a.output_root,a.bootstrap,a.seed,not a.allow_partial_models))
 if __name__=='__main__':main()
