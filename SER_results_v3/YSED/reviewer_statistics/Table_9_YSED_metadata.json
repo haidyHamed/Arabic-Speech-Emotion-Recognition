@@ -1,0 +1,13 @@
+{
+  "dataset": "YSED",
+  "n": 1432,
+  "n_speakers": 67,
+  "bootstrap_iterations": 5000,
+  "bootstrap_seed": 42,
+  "bootstrap_rng": "numpy.random.default_rng",
+  "numpy_version": "1.23.5",
+  "holm_family": "All ten principal-model pairwise comparisons within dataset",
+  "alpha": 0.05,
+  "ci_method": "Paired speaker-cluster percentile bootstrap",
+  "caveat": "Exact McNemar does not adjust for speaker clustering"
+}
