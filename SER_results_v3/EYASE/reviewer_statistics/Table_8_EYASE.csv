@@ -1,0 +1,11 @@
+Comparison,A only correct (b),B only correct (c),Exact McNemar p-value,Holm-adjusted p-value,Delta Accuracy (pp),95% CI (pp),Significant (alpha=0.05)
+Late vs. Audio,47,36,0.272269,1.000000,+1.90,"[0.33, 3.84]",No
+Late vs. Text,170,61,<0.001,<0.001,+18.83,"[14.51, 22.80]",Yes
+Late vs. Spectrogram,100,72,0.039209,0.235255,+4.84,"[-0.91, 9.58]",No
+Late vs. Early,83,75,0.577743,1.000000,+1.38,"[-1.89, 5.27]",No
+Audio vs. Text,178,80,<0.001,<0.001,+16.93,"[11.41, 21.86]",Yes
+Audio vs. Spectrogram,110,93,0.261396,1.000000,+2.94,"[-4.20, 8.31]",No
+Audio vs. Early,89,92,0.881876,1.000000,-0.52,"[-3.46, 2.93]",No
+Spectrogram vs. Text,177,96,<0.001,<0.001,+13.99,"[11.04, 17.10]",Yes
+Spectrogram vs. Early,80,100,0.156531,0.782657,-3.45,"[-8.02, 2.93]",No
+Early vs. Text,173,72,<0.001,<0.001,+17.44,"[12.57, 21.37]",Yes
