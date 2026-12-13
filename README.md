@@ -96,5 +96,22 @@ CSV columns: utterance_id, reference_transcript, asr_transcript. Computes micro 
 ```sh
 python -m unittest discover -s tests -v
 ```
+## Reproduction of Manuscript Statistical Tables
+
+Tables 8–10 can be reproduced directly from the saved outer-LOSO predictions without retraining any models.
+
+## Tables 8 and 9 — Principal-model pairwise statistical comparisons
+
+python statistical_analysis.py --dataset both --output-root SER_results_v3 --bootstrap 5000 --seed 42
+
+The script performs exact two-sided McNemar tests, Holm correction across ten principal-model comparisons per dataset, and speaker-cluster bootstrap confidence interval estimation.
+
+## Table 10 — External baseline comparisons
+
+python verify_table10.py --results-root SER_results_v3 --external-root SER_external_baselines --output Table_10_statistics --bootstrap 20000 --seed 42
+
+The script calculates classification performance metrics and paired statistical comparisons against the adapted external baselines, with Holm correction across two comparisons per dataset.
+
+Formatted tables, full-precision statistical results, and reproducibility metadata are provided for both datasets.
 
 The eight original unit tests pass in the packaging environment. No full training or exact numerical replication was performed during packaging. The six extraction scripts have configurable paths; original model algorithms and settings are retained. The statistical comparison utility was added for reproducibility. Dataset access, historical package versions and the original statistical correction families must be confirmed independently. No license is assigned here; authors should confirm distribution rights and choose a license before public release.
